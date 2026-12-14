@@ -1567,3 +1567,25 @@ function informeDebug() {
     ? "presente (gana el camino de #hashtags y @perfiles)"
     : "ninguna (los #hashtags y los @perfiles pueden pedir verificación)"));
   lineas.push("Ventana: " + (trazaVentana || "(la ventanita no se ha abierto)"));
+  lineas.push("Búsqueda: " + (trazaBusqueda || "(aún no se ha buscado)"));
+  lineas.push("Reproducción: " + (trazaResolve || "(nada reproducido desde la actualización)"));
+  lineas.push("Videos recordados: " + Object.keys(vistos).length + " (para enlaces y canales)");
+  lineas.push("Listas en memoria: " + Object.keys(cacheListas).length + " (filas, búsquedas, perfiles)");
+  const items = [];
+  for (let i = 0; i < lineas.length; i++) {
+    let resto = lineas[i];
+    let n = 1;
+    while (resto.length > 0) {
+      items.push({
+        id: "tk.debug." + i + "." + n,
+        ref: "v:debug" + i + "x" + n,
+        title: resto.slice(0, 110),
+        kind: "movie"
+      });
+      resto = resto.slice(110);
+      n = n + 1;
+    }
+  }
+  return items;
+}
+
