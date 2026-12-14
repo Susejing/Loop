@@ -2,7 +2,7 @@
   "id": "loop",
   "name": "Loop — TikTok",
   "author": "Susejing",
-  "version": "0.4.3",
+  "version": "0.4.4",
   "icon": "icon.png",
   "description": "TikTok en Kino: sección propia con destacado y pestañas llenas: continuar viendo, más de cada tema y canales del gusto. Colores TikTok en el reproductor, doramas en español arriba, insignias (Nuevo, Largo, Español), géneros, categorías de países y temas, perfiles y enlaces. Sin marca de agua.",
   "apiVersion": 11,
@@ -82,6 +82,9 @@
     }
   ],
   "color": "#FE2C55",
-  "debug": true
+  "debug": true,
+  "signature": {
+    "authorKey": "be399eb52081ebfee672d8dc768ee2ddb3c141a0fd55f8238c8c2290add57e7a",
+    "value": "385a19566ce88bbda9a9960115f287ca2506b7a2944f26494649ac0d24d46da7728aa4cba59501d03c33e390b51e44f66ac2782a3946d694edec28253c16c906"
+  }
 }
-

@@ -1,4 +1,3 @@
-// Loop — TikTok en Kino · github.com/Susejing/Loop
 // Copyright (C) 2026 Susejing
 //
 // This program is free software: you can redistribute it and/or modify
@@ -82,7 +81,7 @@
 //   del límite del plan gratuito, se espera y se reintenta una vez.
 // — "debug" (o "estado") en el buscador muestra el informe técnico.
 
-const VERSION = "0.4.3";
+const VERSION = "0.4.4";
 const BASE = "https://tikwm.com/api/";
 const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36";
 
@@ -1568,25 +1567,3 @@ function informeDebug() {
     ? "presente (gana el camino de #hashtags y @perfiles)"
     : "ninguna (los #hashtags y los @perfiles pueden pedir verificación)"));
   lineas.push("Ventana: " + (trazaVentana || "(la ventanita no se ha abierto)"));
-  lineas.push("Búsqueda: " + (trazaBusqueda || "(aún no se ha buscado)"));
-  lineas.push("Reproducción: " + (trazaResolve || "(nada reproducido desde la actualización)"));
-  lineas.push("Videos recordados: " + Object.keys(vistos).length + " (para enlaces y canales)");
-  lineas.push("Listas en memoria: " + Object.keys(cacheListas).length + " (filas, búsquedas, perfiles)");
-  const items = [];
-  for (let i = 0; i < lineas.length; i++) {
-    let resto = lineas[i];
-    let n = 1;
-    while (resto.length > 0) {
-      items.push({
-        id: "tk.debug." + i + "." + n,
-        ref: "v:debug" + i + "x" + n,
-        title: resto.slice(0, 110),
-        kind: "movie"
-      });
-      resto = resto.slice(110);
-      n = n + 1;
-    }
-  }
-  return items;
-}
-
